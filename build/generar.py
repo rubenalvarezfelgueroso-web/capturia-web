@@ -14,10 +14,10 @@ PLAY_URL = "https://play.google.com/store/apps/details?id=com.capturia.app"
 # Cuando la app esté publicada en App Store, pega aquí su enlace
 # (p. ej. "https://apps.apple.com/es/app/capturia/id1234567890").
 # Mientras esté vacío, el botón sale como "Próximamente".
-APPSTORE_URL = ""  # App Store: https://apps.apple.com/app/id6823500695 (pegar aquí para activar el botón)
+APPSTORE_URL = "https://apps.apple.com/app/id6823500695"  # publicada en App Store (1.0, 25/11/2026)
 # Cuando la app esté publicada en Google Play, pon esto a True.
 # Mientras sea False, el botón de Google Play sale como "Próximamente".
-PLAY_PUBLICADA = False
+PLAY_PUBLICADA = True  # en producción en Google Play desde finales de 10/2026
 # Textos legales y manual (repo Capturia-Legal) con dominio propio desde el 20/11/2026.
 LEGAL = "https://legal.capturia.es/"
 EMAIL = "soporte@capturia.es"
