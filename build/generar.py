@@ -319,11 +319,127 @@ document.getElementById('idioma').addEventListener('change', function(e){{
 """
 
 
+# ---------------- Página del QR de los clubes (13/12/2026) ----------------
+# capturia.es/club/?c=CÓDIGO: la abre la cámara al escanear el QR de un club. Intenta abrir
+# Capturia con capturia://club?c=CÓDIGO (la app manda la solicitud de entrada, que aprueban el
+# presidente o la junta) y, si no está instalada, enseña a descargarla. Una sola página para los 7
+# idiomas (elige por el idioma del navegador) y sin indexar.
+TEXTOS_CLUB = {
+    "es": {"titulo": "Únete a un club en Capturia", "h1": "Solicitud para entrar en el club",
+           "p": "Abre Capturia para enviar tu solicitud. El presidente o la junta del club la aprobarán.",
+           "abrir": "Abrir en Capturia", "codigo": "Código del club",
+           "sin_app": "¿Aún no tienes Capturia? Descárgala, crea tu cuenta y vuelve a escanear el QR, o escribe el código en Comunidad › Clubes › Unirme con código.",
+           "sin_codigo": "Este enlace no tiene código de club."},
+    "en": {"titulo": "Join a club on Capturia", "h1": "Request to join the club",
+           "p": "Open Capturia to send your request. The club president or board will approve it.",
+           "abrir": "Open in Capturia", "codigo": "Club code",
+           "sin_app": "Don't have Capturia yet? Download it, create your account and scan the QR again, or type the code in Community › Clubs › Join with a code.",
+           "sin_codigo": "This link has no club code."},
+    "fr": {"titulo": "Rejoindre un club sur Capturia", "h1": "Demande pour rejoindre le club",
+           "p": "Ouvrez Capturia pour envoyer votre demande. Le président ou le bureau du club l'approuvera.",
+           "abrir": "Ouvrir dans Capturia", "codigo": "Code du club",
+           "sin_app": "Vous n'avez pas encore Capturia ? Téléchargez-la, créez votre compte et scannez à nouveau le QR, ou saisissez le code dans Communauté › Clubs › Rejoindre avec un code.",
+           "sin_codigo": "Ce lien ne contient pas de code de club."},
+    "it": {"titulo": "Entra in un club su Capturia", "h1": "Richiesta di ingresso nel club",
+           "p": "Apri Capturia per inviare la tua richiesta. Il presidente o il direttivo del club la approveranno.",
+           "abrir": "Apri in Capturia", "codigo": "Codice del club",
+           "sin_app": "Non hai ancora Capturia? Scaricala, crea il tuo account e scansiona di nuovo il QR, oppure scrivi il codice in Community › Club › Entra con codice.",
+           "sin_codigo": "Questo link non contiene un codice di club."},
+    "pt": {"titulo": "Entra num clube na Capturia", "h1": "Pedido para entrar no clube",
+           "p": "Abre a Capturia para enviar o teu pedido. O presidente ou a direção do clube vão aprová-lo.",
+           "abrir": "Abrir na Capturia", "codigo": "Código do clube",
+           "sin_app": "Ainda não tens a Capturia? Descarrega-a, cria a tua conta e volta a ler o QR, ou escreve o código em Comunidade › Clubes › Entrar com código.",
+           "sin_codigo": "Esta ligação não tem código de clube."},
+    "de": {"titulo": "Einem Verein in Capturia beitreten", "h1": "Beitrittsanfrage für den Verein",
+           "p": "Öffne Capturia, um deine Anfrage zu senden. Der Vorsitzende oder der Vorstand bestätigt sie.",
+           "abrir": "In Capturia öffnen", "codigo": "Vereinscode",
+           "sin_app": "Du hast Capturia noch nicht? Lade sie herunter, erstelle dein Konto und scanne den QR erneut, oder gib den Code unter Community › Vereine › Mit Code beitreten ein.",
+           "sin_codigo": "Dieser Link enthält keinen Vereinscode."},
+    "ar": {"titulo": "انضم إلى نادٍ في Capturia", "h1": "طلب الانضمام إلى النادي",
+           "p": "افتح Capturia لإرسال طلبك. سيوافق عليه رئيس النادي أو مجلس إدارته.",
+           "abrir": "فتح في Capturia", "codigo": "رمز النادي",
+           "sin_app": "ليس لديك Capturia بعد؟ نزّلها وأنشئ حسابك ثم امسح رمز QR مجدداً، أو اكتب الرمز في المجتمع › الأندية › الانضمام برمز.",
+           "sin_codigo": "هذا الرابط لا يحتوي على رمز نادٍ."},
+}
+
+
+def pagina_club():
+    import json as _json
+    textos = _json.dumps(TEXTOS_CLUB, ensure_ascii=False)
+    t = TEXTOS_CLUB["es"]
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>{t["titulo"]}</title>
+<meta name="theme-color" content="#3d2b12">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/estilo.css?v={VERSION_CSS}">
+<style>
+  .club-qr {{ max-width: 520px; margin: 0 auto; padding: 32px 20px 48px; text-align: center; }}
+  .club-qr img.logo {{ width: 84px; height: 84px; border-radius: 20px; }}
+  .club-qr h1 {{ font-size: 1.5rem; margin: 16px 0 8px; }}
+  .club-qr .codigo {{ display: inline-block; margin: 14px 0 6px; padding: 10px 18px; border-radius: 12px;
+    background: rgba(188,153,99,.18); font-size: 1.5rem; font-weight: 800; letter-spacing: .06em; }}
+  .club-qr .abrir {{ display: block; margin: 22px auto 12px; padding: 14px 18px; max-width: 320px; border-radius: 999px;
+    background: #3d2b12; color: #fff; font-weight: 700; text-decoration: none; font-size: 1.05rem; }}
+  .club-qr .sin-app {{ font-size: .95rem; opacity: .85; margin: 22px 0 14px; }}
+  .club-qr .tiendas {{ justify-content: center; }}
+</style>
+</head>
+<body>
+<main class="club-qr">
+  <img class="logo" src="/assets/logo.png" alt="Capturia">
+  <h1 id="h1">{t["h1"]}</h1>
+  <p id="p">{t["p"]}</p>
+  <div id="con-codigo">
+    <small id="lcodigo">{t["codigo"]}</small><br>
+    <span class="codigo" id="codigo"></span>
+    <a class="abrir" id="abrir" href="#">{t["abrir"]}</a>
+  </div>
+  <p id="sin-codigo" hidden>{t["sin_codigo"]}</p>
+  <p class="sin-app" id="sin-app">{t["sin_app"]}</p>
+  {botones(TEXTOS["es"])}
+</main>
+<script>
+(function(){{
+  var T={textos};
+  var l=(navigator.language||'es').slice(0,2).toLowerCase(); if(!T[l]) l='es';
+  var t=T[l]; document.documentElement.lang=l; if(l==='ar') document.documentElement.dir='rtl';
+  document.title=t.titulo;
+  ['h1','p','sin-app'].forEach(function(id){{ document.getElementById(id).textContent=t[id==='sin-app'?'sin_app':id]; }});
+  document.getElementById('lcodigo').textContent=t.codigo;
+  document.getElementById('abrir').textContent=t.abrir;
+  document.getElementById('sin-codigo').textContent=t.sin_codigo;
+  var q=new URLSearchParams(location.search), c=(q.get('c')||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  if(!c){{ document.getElementById('con-codigo').hidden=true; document.getElementById('sin-codigo').hidden=false; return; }}
+  document.getElementById('codigo').textContent=c;
+  var esquema='capturia://club?c='+encodeURIComponent(c);
+  var android=/android/i.test(navigator.userAgent);
+  // Android: intent con la Play Store de respaldo si Capturia no está instalada.
+  var enlace=android
+    ? 'intent://club?c='+encodeURIComponent(c)+'#Intent;scheme=capturia;package=com.capturia.app;S.browser_fallback_url='+encodeURIComponent('{PLAY_URL}')+';end'
+    : esquema;
+  document.getElementById('abrir').href=enlace;
+  // Primer intento automático al abrir la página desde la cámara.
+  setTimeout(function(){{ location.href=enlace; }}, 300);
+}})();
+</script>
+</body>
+</html>
+"""
+
+
 def main():
     for l in IDIOMAS:
         destino = RAIZ / ("index.html" if l == "es" else f"{l}/index.html")
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(pagina(l), encoding="utf-8")
+    # 13/12/2026: página del QR de los clubes (sin indexar, no va en el sitemap).
+    (RAIZ / "club").mkdir(parents=True, exist_ok=True)
+    (RAIZ / "club" / "index.html").write_text(pagina_club(), encoding="utf-8")
     urls = "".join(f"<url><loc>{DOMINIO}{url_idioma(l)}</loc></url>" for l in IDIOMAS)
     (RAIZ / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
