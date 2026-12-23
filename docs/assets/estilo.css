@@ -152,7 +152,7 @@ main { display: block; }
 .ico-grande { font-size: 2.6rem; }
 
 /* Planes */
-.planes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.planes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; align-items: stretch; max-width: 860px; margin: 0 auto; }
 .plan {
   position: relative; background: var(--tarjeta); border: 1px solid var(--borde);
   border-radius: 20px; padding: 26px 24px; box-shadow: var(--sombra);
@@ -254,12 +254,12 @@ footer p { margin: 4px 0; }
 .puntos button.activo { width: 24px; background: var(--acento); }
 @media (max-width: 600px) { .flecha { display: none; } }
 
-/* ---------- Plus y Premium (20/11/2026) ---------- */
-.plus-premium { padding-top: 8px; }
-.plus-premium .func { position: relative; }
+/* ---------- Ventajas por plan (20/11/2026) ---------- */
+.ventajas { padding-top: 8px; }
+.ventajas .func { position: relative; }
 .plan-eti {
   position: absolute; top: 18px; inset-inline-end: 18px;
   font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff;
 }
-.plan-eti.plus { background: var(--mar); }
+.plan-eti.free { background: var(--mar); }
 .plan-eti.premium { background: var(--acento); }

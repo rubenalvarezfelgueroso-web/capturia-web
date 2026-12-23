@@ -21,7 +21,7 @@ PLAY_PUBLICADA = True  # en producción en Google Play desde finales de 10/2026
 # Textos legales y manual (repo Capturia-Legal) con dominio propio desde el 20/11/2026.
 LEGAL = "https://legal.capturia.es/"
 EMAIL = "soporte@capturia.es"
-PRECIOS = {"plus_mes": "1,49 €", "plus_anio": "11,99 €", "premium_mes": "1,99 €", "premium_anio": "15,99 €"}
+PRECIOS = {"premium_mes": "1,99 €", "premium_anio": "15,99 €"}
 IDIOMAS = ["es", "en", "fr", "it", "pt", "de", "ar"]
 # ------------------------------------------------
 
@@ -138,7 +138,7 @@ def pagina(l):
         f'<article class="func"><span class="ico" aria-hidden="true">{e}</span><h3>{h}</h3><p>{p}</p></article>'
         for e, h, p in t["features"]
     )
-    # Sección "Plus y Premium" (20/11/2026), traducida a los 7 idiomas el 21/11/2026.
+    # Sección de previsión y ventajas por plan (20/11/2026). 23/12/2026: ya no hay plan Plus.
     extra = ""
     if t.get("extra_features"):
         tarjetas = "".join(
@@ -146,7 +146,7 @@ def pagina(l):
             f'<span class="plan-eti {pl.lower()}">{pl}</span><h3>{h}</h3><p>{p}</p></article>'
             for e, h, p, pl in t["extra_features"]
         )
-        extra = f'''  <section id="plus-premium" class="seccion plus-premium">
+        extra = f'''  <section id="ventajas" class="seccion ventajas">
     <h2>{t["extra_h2"]}</h2>
     <p class="sub">{t["extra_p"]}</p>
     <div class="rejilla">{tarjetas}</div>
@@ -156,7 +156,6 @@ def pagina(l):
     mes, anio, o = t["mes"], t["anio"], t["o"]
     planes = (
         plan("Free", f'<strong>{t["gratis"]}</strong>', t["plan_free"])
-        + plan("Plus", f'<strong>{PRECIOS["plus_mes"]}</strong>{mes}<br><span>{o} {PRECIOS["plus_anio"]}{anio}</span>', t["plan_plus"])
         + plan("Premium", f'<strong>{PRECIOS["premium_mes"]}</strong>{mes}<br><span>{o} {PRECIOS["premium_anio"]}{anio}</span>',
                t["plan_premium"], destacado=True, etiqueta=t["popular"])
     )
